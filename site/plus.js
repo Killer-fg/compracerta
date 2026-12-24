@@ -34,7 +34,7 @@ function extraView(p){
  if(p==='allrecent')return {title:'Receitas recentes',back:'start',body:meta.recent.length?join(meta.recent,id=>btn('recall:'+id,plate(id)+'<b>'+meals[id][0]+'</b>'+icon('chevron-right'),'row')):btn('plan','Ver plano semanal')}
  if(p==='pantry'||p==='stock'){
  const q=p==='stock'?totals(plan,s,true).q:null
- return {title:'Já tenho em casa',back:q?'list':3,body:'<p>Marque o que você já tem para a semana inteira. Esses itens saem do orçamento e continuam nas receitas.</p>'+join(products,([t],k)=>q&&!q[k]?'':'<label class="line">'+food(k)+'<b>'+t+'</b>'+(q?quantity(k,q[k]):'')+'<input type="checkbox" data-stock="'+k+'" '+(stockDraft.includes(k)?'checked':'')+'></label>'),foot:btn('applyStock','Salvar despensa')}
+ return {title:'Já tenho em casa',back:q?'list':3,body:'<p>Marque o que você já tem para a semana inteira. Esses itens saem do orçamento e continuam nas receitas.</p>'+join([...products,...['Manteiga','Alho','Cebola','Pimenta-do-reino','Páprica','Orégano','Cominho','Cheiro-verde'].map(t=>[t])],([t],k)=>q&&!q[k]&&k<13?'':(k===13?'<h3>Extras da despensa</h3><small>Para lembrar o que você tem. Não entram no custo das receitas atuais.</small>':'')+'<label class="line">'+(k<=13?food(k):icon('leaf'))+'<b>'+t+'</b>'+(q&&q[k]?quantity(k,q[k]):'')+'<input type="checkbox" data-stock="'+k+'" '+(stockDraft.includes(k)?'checked':'')+'></label>'),foot:btn('applyStock','Salvar despensa')}
  }
  if(p==='history')return {title:'Histórico de buscas',body:'<p>Toque para rever e reutilizar um plano.</p>'+join(meta.history,(x,i)=>btn('reuse:'+i,icon('shopping-cart')+'<b>'+new Date(x.date).toLocaleString('pt-BR',{dateStyle:'short',timeStyle:'short'})+'<small>'+x.s.people+' pessoa(s) · '+x.plan.length+' refeições</small></b>'+icon('chevron-right'),'row'))}
  if(p==='recent'){
@@ -78,7 +78,7 @@ function remind(force=false){
  if(!force&&Date.now()<meta.later)return
  const d=document.createElement('dialog')
  d.setAttribute('aria-label','Prévia da assinatura mensal')
- d.innerHTML='<img src="p0-192.png" alt=""><h2>'+(force?'Assinatura mensal':'Seu teste é grátis')+'</h2><p>CompraCerta mensal</p><strong>R$ 9,99 <small>por mês</small></strong><div class="line"><b>Forma de pagamento</b> Pix</div><div class="line"><b>Subtotal mensal</b> R$ 9,99</div><p>Prévia do checkout. Não há cobrança nem assinatura ativa no beta.</p><button class="primary">Mais tarde</button>'
+ d.innerHTML='<img src="p0-192.png" alt=""><h2>'+(force?'Assinatura mensal':'Seu teste é grátis')+'</h2><p>CompraCerta mensal</p><strong>R$ 9,99 <small>por mês</small></strong><div class="line"><b>Forma de pagamento</b> Pix</div><div class="line"><b>Após assinar</b> R$ 9,99</div><p>Hoje você paga R$ 0,00. Prévia sem cobrança ou renovação.</p><button class="primary">Mais tarde</button>'
  if(/^https:\/\/pay\.cakto\.com\.br\/[a-zA-Z0-9_-]+$/.test(checkoutCakto)){
  const later=d.querySelector('button')
  later.className='link'

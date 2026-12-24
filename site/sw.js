@@ -1,3 +1,3 @@
-const cacheName='compracz-v2'
-self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','profile.js','profile.css','plus.js','plus.css','dashboard.css','foods.png','loja0.svg','loja1.svg','loja2.svg','loja3.svg','index.html','app.js','style.css','data.js','manifest.webmanifest','lucide.min.js','nunito-latin-wght-normal.woff2','p0-512.png','p0-192.png','p1-320.png','p2-320.png','p3-320.png','p4-320.png','p5-320.png','p6-320.png','p7-320.png'])))
+const cacheName='compracz-v3'
+self.oninstall=e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(['./','winter.css','winter.js','profile.js','profile.css','plus.js','plus.css','dashboard.css','foods.png','loja0.svg','loja1.svg','loja2.svg','loja3.svg','index.html','app.js','style.css','data.js','manifest.webmanifest','lucide.min.js','nunito-latin-wght-normal.woff2','p0-512.png','p0-192.png','p1-320.png','p2-320.png','p3-320.png','p4-320.png','p5-320.png','p6-320.png','p7-320.png'])))
 self.onfetch=e=>{if(e.request.method==='GET'&&e.request.url.startsWith(self.registration.scope))e.respondWith(fetch(e.request).catch(()=>caches.match(e.request)))}

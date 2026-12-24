@@ -1,0 +1,15 @@
+.install{color:#00572b;display:flex;align-items:center;justify-content:center;gap:6px;font-size:14px}
+@media(display-mode:standalone){.install{display:none}}
+.welcome .brand{position:relative;background:radial-gradient(ellipse at top,#e3faeb,transparent 48%)}
+.brand:before,.brand:after{content:"❄";position:absolute;top:10%;left:10%;color:#00814a72;font-size:30px;text-shadow:32px 65px #edbd3c, -20px 130px #00814a45;animation:drift 4s ease-in-out infinite alternate}
+.brand:after{left:auto;right:14%;top:5%;animation-delay:-2s;color:#d44040}
+@keyframes drift{to{transform:translateY(13px) rotate(14deg)}}
+.welcome .entry:after{content:"";position:absolute;top:-5px;height:13px;width:100%;pointer-events:none;background:radial-gradient(circle at 10px 5px,#fff19a 3px,transparent 4px),radial-gradient(circle at 32px 5px,#ff6464 3px,transparent 4px);background-size:44px 12px}
+@media(max-height:740px){.welcome .entry:after{display:none}}
+.row{animation:arrive .26s ease-out both}
+.row:nth-of-type(2){animation-delay:.035s}.row:nth-of-type(3){animation-delay:.07s}
+@keyframes arrive{from{opacity:.25;transform:translateY(6px)}}
+[data-page=near] small,[data-page=localInfo] small{margin:10px 0}
+[data-page=near] a,[data-page=localInfo] a{color:#00662d}
+[data-page=localInfo] .line b{overflow-wrap:anywhere}
+

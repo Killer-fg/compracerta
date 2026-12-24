@@ -31,7 +31,7 @@ function render(p){
  if(p==='home'){
  app.innerHTML=`<div class="brand"><img src="p0-512.png" alt=""><h1>Compra<span>Certa</span></h1><p>Planeje suas refeições,<br>economize de verdade!</p></div><div class="entry">
  <svg class="waves" viewBox="0 0 390 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffda30" d="M0 94 C87 -4 166 120 390 5 V110H0Z"/><path fill="#008934" d="M0 104 C110 2 178 145 390 0 V110H0Z"/></svg>
- ${btn('login','Entrar')+btn('create','Criar conta','alt')+btn('guest','Continuar sem conta','alt')}<small>Rápido • Simples • Gratuito</small></div>`
+ ${btn('login','Entrar')+btn('create','Criar conta','alt')+btn('guest','Continuar sem conta','alt')}${btn('install',icon('download')+' Adicionar ao celular','install')}</div>`
  return
  }
  let back='home',title='',body='',foot='',nav='',top=''
@@ -47,8 +47,8 @@ function render(p){
  foot=btn('guest','Continuar sem conta','alt')
  }
  if(p===1){
- body='<div class="place"><img class="pin" src="p1-320.png" alt=""><h2>Permita sua<br>localização</h2><p>Escolha como simular a busca de mercados próximos.</p>'+btn('gps',icon('navigation')+'Permitir localização')+'<div class="divider">ou</div>'+btn('manual',icon('map-pin')+'Digitar endereço','alt')+'<p><small>O beta usa lojas fictícias. Sua localização fica apenas nesta sessão.</small></p></div>'
- title='';foot=btn('skip','Usar região de demonstração','alt')
+ body='<div class="place"><img class="pin" src="p1-320.png" alt=""><h2>Permita sua<br>localização</h2><p>Encontre supermercados próximos.</p>'+btn('gps',icon('navigation')+'Permitir localização')+'<div class="divider">ou</div>'+btn('manual',icon('map-pin')+'Digitar endereço','alt')+'<p><small>Ao permitir, você envia a posição aproximada à Vercel e ao OpenStreetMap (Overpass). Endereço digitado apenas simula a região.</small></p></div>'
+ title='';if(plan.length){back='compare';body=body.split('<div class="divider">')[0]+'<small>Posição aproximada enviada à Vercel e ao OpenStreetMap.</small></div>';foot=btn('compare','Voltar à comparação')}else foot=btn('skip','Usar região de demonstração','alt')
  }
  if(p==='manual'){
  title='Onde você compra?';back=1;body=field('Bairro e cidade ou CEP','address','placeholder="Digite sua região" maxlength="80"')+'<p>Vamos usar essa região como referência para simular as lojas próximas.</p>';foot=btn('address','Ver mercados')
@@ -98,7 +98,7 @@ function render(p){
  }
  if(p==='compare'){
  title='Comparação de mercados';back='list'
- body='<p><b>Semana inteira · '+plan.length*s.people+(plan.length*s.people===1?' porção':' porções')+'</b></p>'+demo+'<p class="green">'+(rank.length>1?'Economia de até '+money(high-best.sum)+' em relação à loja mais cara':'Selecione outra loja para comparar')+'</p>'+join(rank,({i,sum},j)=>btn('store:'+i,brand(i)+'<b>'+shops[i][0]+'<small>'+shops[i][1]+'</small></b><div>'+(j===0?'<span class="badge">Recomendado</span><br>':'')+money(sum)+'<small>'+((high>sum)?'Poupe '+money(high-sum):'Lista completa')+'</small></div>'+icon('chevron-right'),'row '+(!j?'best':'')))+'<small>Estimativa proporcional às quantidades. Não inclui embalagens inteiras ou deslocamento.</small>'+btn('edit','Alterar mercados','link')
+ body='<p><b>Semana inteira · '+plan.length*s.people+(plan.length*s.people===1?' porção':' porções')+'</b></p>'+demo+(nearby.length?btn('near','Mercados reais próximos','link'):btn('locate','Buscar mercados reais','link'))+'<p class="green">'+(rank.length>1?'Economia de até '+money(high-best.sum)+' em relação à loja mais cara':'Selecione outra loja para comparar')+'</p>'+join(rank,({i,sum},j)=>btn('store:'+i,brand(i)+'<b>'+shops[i][0]+'<small>'+shops[i][1]+'</small></b><div>'+(j===0?'<span class="badge">Recomendado</span><br>':'')+money(sum)+'<small>'+((high>sum)?'Poupe '+money(high-sum):'Lista completa')+'</small></div>'+icon('chevron-right'),'row '+(!j?'best':'')))+'<small>Estimativa proporcional às quantidades. Não inclui embalagens inteiras ou deslocamento.</small>'+btn('edit','Alterar mercados','link')
  foot=btn('store:'+best.i,'Ver detalhes')
  }
  if(p==='store'){
@@ -108,7 +108,7 @@ function render(p){
  foot=recordButton()+btn('compare','Voltar à comparação','link')
  }
  }
- const view=extraView(p)||profileView(p)
+ const view=winterView(p)||extraView(p)||profileView(p)
  if(view)({title='',body='',foot='',back='profile'}=view)
  app.innerHTML='<header>'+btn(String(back),icon('arrow-left'),'back')+top+'</header><section>'+(title?'<h2>'+title+'</h2>':'')+body+'</section><footer><div id="error" role="alert"></div>'+foot+'</footer>'+nav
  app.querySelector('.back').ariaLabel='Voltar'
@@ -132,7 +132,7 @@ app.onclick=e=>{
  if(!button)return
  let [a,n]=button.dataset.do.split(':');n=+n
  if(page===3){s.budget=$('budget').value.replace(',','.');s.time=+$('time').value}
- if(extraClick(a,n,button)||profileClick(a,n,button))return
+ if(winterClick(a,n)||extraClick(a,n,button)||profileClick(a,n,button))return
  if(a==='register'){
  const name=$('name').value.trim()
  if(!name||name in profiles)return error('Escolha um apelido novo.')
@@ -142,13 +142,13 @@ app.onclick=e=>{
  user=Object.keys(profiles)[n];({s,plan,checks,count,meta=fresh()}=structuredClone(profiles[user]));loc='Região de demonstração';s.pantry??=[];if(plan.length&&!meta.active)archivePlan();loc=meta.addresses[meta.selected]||loc;render(plan.length?'start':1);if(plan.length)remind();return
  }
  if(a==='remove'){if(!confirm('Excluir este perfil e seu plano deste aparelho?'))return;delete profiles[user];localStorage.ccProfiles=JSON.stringify(profiles);a='home'}
- if(a==='home'||a==='guest'){user='';reset();return render(a==='home'?'home':1)}
+ if(a==='home'||a==='guest'){nearby=[];user='';reset();return render(a==='home'?'home':1)}
  if(a==='gps'){
  if(!navigator.geolocation)return error('Localização indisponível. Digite sua região.')
  button.disabled=true;button.textContent='Localizando…'
- return navigator.geolocation.getCurrentPosition(()=>{
+ return navigator.geolocation.getCurrentPosition(({coords})=>{
  if(!button.isConnected)return
- loc='Sua região · Simulação';render(2)
+ findMarkets(coords,button)
  },()=>{if(button.isConnected){render(1);error('Localização indisponível. Digite sua região ou use a demonstração.')}},{timeout:8000})
  }
  if(a==='skip'||a==='address'){
