@@ -1,0 +1,24 @@
+COMPRA CERTA • BETA LOCAL
+
+O painel soma a economia estimada das compras simuladas registradas nos detalhes da loja, uma por plano. A comparação usa a loja mais cara selecionada. A despensa tira do custo o item inteiro. Marque apenas o que já tem para a semana toda.
+O perfil guarda localmente também foto, e-mail opcional, endereços, notificações e histórico. Use apenas dados de teste. O checkout é ilustrativo e Mais tarde adia o lembrete por 24 horas no perfil. Não há envio de notificações. As marcas de produto são ilustrativas.
+Logotipos para identificação, sem vínculo comercial. Fontes Wikimedia Commons e Wikipédia
+https://commons.wikimedia.org/wiki/File:Assaí_Atacadista_logo_2024.svg
+https://commons.wikimedia.org/wiki/File:Atacadão_logo.svg
+https://en.wikipedia.org/wiki/File:Carrefour_Groupe.svg
+https://commons.wikimedia.org/wiki/File:Extra_2023_st.svg
+
+Abra index.html com dois cliques no Chrome ou Edge. Mantenha os arquivos na mesma pasta.
+Para testar, clique em Continuar sem conta e em Usar região de demonstração.
+Escolha mercados, orçamento semanal, pessoas, dias, tempo e restrições. Confirme e abra cada receita, marque itens na lista e compare os totais.
+
+Os perfis por apelido são locais, sem senha. Outras pessoas com o mesmo navegador podem vê-los. Use dados de teste. O modo visitante não grava o plano. Ao mover a pasta, o navegador pode perder o acesso aos perfis anteriores.
+
+O catálogo tem oito refeições principais. As unidades, distâncias e preços são fictícios. A permissão de localização é opcional e não envia coordenadas. A comparação calcula custos proporcionais às quantidades, sem arredondar para pacotes fechados, exceto itens por unidade. Confira rótulos e risco de contaminação cruzada. A lista não substitui orientação nutricional.
+
+O beta conta buscas sem bloquear o acesso. Não há cobrança Pix ou assinatura ativa.
+Para instalação como PWA, hospede esta pasta em HTTPS com index.html como página inicial. Abra no Safari e use Compartilhar > Adicionar à Tela de Início ou use Instalar app no Chrome para Android. O duplo clique serve para testar no PC.
+
+Antes de oferecer ao público, integrar autenticação segura, catálogo e preços por filial com atualização e vigência, busca geográfica, revisão alimentar e tratamento de dados pessoais. Para cobranças, será necessário servidor com confirmação de pagamento segura.
+
+Fonte Nunito e ícones Lucide com licenças incluídas. Ilustrações geradas para este beta a partir do conceito CompraCerta.

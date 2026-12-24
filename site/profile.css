@@ -1,0 +1,52 @@
+main[data-page^="pf"] header,main[data-page="profile"] header{position:absolute;z-index:2;top:max(16px,env(safe-area-inset-top))}
+main[data-page^="pf"] section>h2{font-size:23px;margin:4px 30px 23px}
+.pf [hidden]{display:none!important}
+.pf .row,.pf-address{border:1px solid #dee5ec;border-radius:17px;box-shadow:0 3px 8px #142b4608;overflow-wrap:anywhere}
+.pf .row{margin:8px 0;padding:11px 14px;min-height:51px}
+.pf .row b{font-weight:800}
+.pf .row svg:last-child{width:17px}
+.pf-brand{display:flex;align-items:center;justify-content:center;letter-spacing:-1px;font-size:22px;margin:0 0 10px}
+.pf-brand strong{font-weight:1000}
+.pf-brand img{width:68px}
+.pf-big{flex-direction:column;font-size:35px;margin:3vh 0 0}
+.pf-big img{width:min(48%,21vh)}
+.pf-card{text-align:center;background:linear-gradient(#ebfcf1,#fff);border:1px solid #bcebd2;padding:10px 14px;border-radius:22px}
+.pf-card h2{font-size:22px;margin:6px 0 3px;overflow-wrap:anywhere}
+.pf-avatar{display:inline-grid;place-items:end center;overflow:hidden;vertical-align:middle;width:clamp(90px,15vh,140px);aspect-ratio:1;border-radius:50%;background:#c1f1dc;color:var(--g)}
+.pf-avatar svg{width:85%;height:85%;fill:currentColor;stroke-width:1}
+.pf-avatar img{width:100%;height:100%;object-fit:cover}
+.pf-face{position:relative;padding:0;border-radius:50%}
+.pf-face .pf-avatar{width:clamp(62px,10vh,100px)}
+.pf-face span+span{position:absolute;bottom:0;right:-6px;background:white;border:1px solid #c9d3dc;border-radius:50%;padding:6px;box-shadow:var(--shadow)}
+.pf-face svg:last-child:not(.pf-avatar svg){width:16px;height:16px}
+.pf-plan{width:100%;background:linear-gradient(110deg,#d6f9c0,#baf194);border-radius:14px;margin-top:10px}
+.pf-plan svg{margin-right:7px;fill:#ffde27;stroke:#896000}
+.pf-plan small{color:#154325}
+.pf-pick,.pf-add,.pf input:not([type=checkbox]){border:1px solid #d1dbe6;border-radius:24px}
+.pf-pick{padding:6px 24px;background:#f4f6f9;margin-top:9px}
+.pf-pick svg,.pf-info svg{margin-right:8px}
+.pf small:not(.pf-card small){margin-top:9px}
+.pf .choices button{padding:8px 14px}
+.pf-address{margin:14px 0;padding:8px 10px 0}
+.pf-location{width:100%;display:flex;align-items:center;gap:12px;text-align:left}
+.pf-location b{flex:1;min-width:0}
+.pf-active{border-color:#52ca82;background:#f7fff9}
+.pf-active svg{color:var(--g)}
+.pf-active svg:last-child{fill:var(--g);stroke:white;width:28px;height:28px}
+.pf-address div{text-align:right}
+.pf-address .link{font-size:14px;margin-left:12px}
+.pf-add{border-style:dashed;border-width:2px}
+#pfForm .alt{margin-top:14px}
+.pf .pf-danger,.pf-address .link:last-child{color:#a92b2b}
+.pf input[role=switch]{appearance:none;width:48px;height:28px;padding:3px;border-radius:20px;background:#ccd5dd}
+.pf input[role=switch]:checked{background:var(--g)}
+.pf input[role=switch]:before{content:"";display:block;border-radius:50%;background:white;width:22px;height:22px;transition:transform .18s}
+.pf input[role=switch]:checked:before{transform:translateX(20px)}
+.pf-info{display:flex;align-items:center;background:#e1f2ff;padding:16px;border-radius:15px;margin-top:24px;font-size:15px}
+main[data-page=profile] nav button{min-width:0;flex:1;padding-inline:1px;font-size:12px}
+@media(max-height:780px){
+ .pf-brand:not(.pf-big) img{width:48px}
+ main[data-page=profile] .pf .row{min-height:44px;margin:5px 0;padding:7px 12px}
+ .pf-card{padding:6px 9px}
+ .pf-plan{margin-top:5px}
+}

@@ -1,0 +1,24 @@
+.food{display:inline-block;flex:none;width:42px;height:42px;background:white url(foods.png) no-repeat;background-size:400% 400%;border-radius:12px}
+.dish .food{width:34%;height:auto;aspect-ratio:1;border-radius:50%}
+.row .food{width:54px;height:54px}
+.row .market{width:48px;height:42px;object-fit:contain;border-radius:0}
+nav{gap:0}
+nav button{flex:1;min-width:0;padding:4px 0;font-size:12px}
+.savings{background:linear-gradient(125deg,#00682d,#008537);border-radius:22px;padding:20px;color:white;margin-bottom:10px;font-size:14px}
+.savings strong,dialog strong{display:block;font-size:32px;font-weight:1000;letter-spacing:-.04em;margin:6px 0}
+dialog{border:0;width:min(92vw,385px);border-radius:28px;color:var(--n);text-align:center;padding:24px;box-shadow:var(--shadow)}
+dialog img{width:85px}
+dialog small{letter-spacing:0}
+dialog strong{color:var(--g)}
+dialog::backdrop{background:#041d27a3;backdrop-filter:blur(3px)}
+dialog[open]{animation:rise .28s ease-out}
+.brand img{animation:rise .6s cubic-bezier(.2,.95,.25,1.28)}
+.brand h1,.brand p{animation:rise .45s .12s both}
+@keyframes rise{from{opacity:0;transform:translateY(14px) scale(.94)}}
+@media(hover:hover){.brand h1:hover{transform:scale(1.035)}.brand h1{transition:transform .25s}}
+section{animation:slide .21s ease-out}
+@keyframes slide{from{opacity:.6;transform:translateY(7px)}}
+main[data-page="store"] footer .link{width:100%}
+main[data-page="recipe"] li{padding:8px 0}
+main[data-page="recipe"] li::marker{font-size:18px}
+@media(max-width:355px){nav button{font-size:11px}.row .market{width:34px}.line{font-size:14px;gap:6px}.food{height:34px;width:34px}}

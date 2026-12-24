@@ -1,0 +1,31 @@
+main:not(.welcome){background:radial-gradient(ellipse 105px 138px at 104% 13%,#caf5cd 98%,transparent 100%),radial-gradient(ellipse 96px 84px at 94% 24%,#ddf9df 98%,transparent 100%),radial-gradient(ellipse 116px 67px at 86% 27%,#eefbf0 98%,transparent 100%),linear-gradient(150deg,#fff 60%,#f1fcf4)}
+nav{background:white;border:1px solid #e4edf0;box-shadow:0 6px 20px #13413220;margin:10px -10px -6px;border-radius:25px;padding:4px 6px 0}
+nav button{position:relative;padding:5px 0 10px}
+nav button.green:after{content:'';position:absolute;bottom:0;height:4px;width:70%;left:15%;background:#008535;border-radius:6px;animation:underline .2s ease-out}
+@keyframes underline{from{transform:scaleX(.2)}}
+main[data-page=start]{padding-inline:18px}
+main[data-page=start] header{position:absolute;top:26px;left:26px;z-index:2}
+.back{background:#ecf1f5;border-radius:50%;min-height:38px;width:38px}
+.mast{display:flex;justify-content:center;align-items:center;font-size:21px;letter-spacing:-.8px;font-weight:1000}
+.mast img{width:61px;mix-blend-mode:multiply;margin-right:4px}
+.mast+h2{font-size:27px;margin:10px 0 3px;overflow-wrap:anywhere}
+.mast~p{margin:0 0 15px;font-size:14px}
+.savings{display:flex;position:relative;align-items:center;gap:12px;padding:17px 14px;font-size:12px;box-shadow:0 8px 17px #00812a26;background:radial-gradient(ellipse at top right,#49c624,transparent 38%),linear-gradient(160deg,#08a633,#006934);border-radius:23px}
+.savings:before{content:'';position:absolute;width:35px;height:32px;left:-8px;top:-24px;background:repeating-conic-gradient(from 280deg at 100% 100%,#ffbe00 0deg 9deg,transparent 9deg 28deg);mask:radial-gradient(at right bottom,transparent 45%,black 46% 64%,transparent 65%)}
+.savings strong{font-size:34px;margin:1px 0}
+.savings svg{width:17px;height:17px}
+.savings .bars{position:absolute;right:12px;bottom:10px;width:53px;height:53px;color:#72ef99;opacity:.43}
+.purse{padding:11px;background:#005b27a8;border-radius:14px}
+.purse svg{width:30px;height:30px}
+.savings~h3{display:flex;gap:8px;align-items:center;font-size:17px;letter-spacing:-.3px;margin:15px 0 8px}
+.savings~h3 .link{margin-left:auto;min-height:30px;font-size:13px;padding:0}
+.savings~.row{border:1px solid #e2e9ee;border-radius:16px;min-height:48px;padding:10px 12px}
+.savings~.row>svg:last-child{border-radius:50%;background:#eef2f5;width:28px;height:28px;padding:5px}
+.firstBuy small{color:#063b29;font-size:12px}
+.firstBuy small svg{width:16px;height:16px;color:green}
+.recentBar{display:flex;align-items:center;background:#dff8e4;gap:5px;padding:5px 9px;border-radius:16px;margin-bottom:9px}
+.recentBar button{font-size:12px;display:flex;align-items:center;gap:8px;text-align:left;flex:1}
+.recentBar img{width:42px;border-radius:50%}
+.recentBar .primary{display:block;text-align:center;min-height:36px;flex:0 0 90px}
+.recentBar+small{font-size:11px}
+@media(max-width:355px){.savings .bars{display:none}.savings~h3{font-size:15px}.mast img{width:48px}.savings{padding:10px}.mast~p{font-size:12px}}
