@@ -68,22 +68,61 @@ async function findMarkets(coords,button){
  render('near')
  }catch{if(button.isConnected){render(1);error('Busca indisponível. Tente no site publicado ou use a demonstração.')}}
 }
+function nearbyLogo(x){
+ const name=x.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ const i=['assai','atacadao','carrefour','extra'].findIndex(t=>name.split(/[^a-z0-9]+/).includes(t))
+ return i<0?'<span style="background:#e1f7e9;color:#00662d;border-radius:14px;padding:12px">'+icon('store')+'</span>':brand(i)
+}
+function pricesFor(shop){
+ if(!shop.request)shop.request=fetch('/api/prices?type='+shop.type+'&id='+shop.id,{signal:AbortSignal.timeout(19000)}).then(r=>{
+ if(!r.ok)throw Error()
+ return r.json()
+ }).catch(e=>{delete shop.request;throw e})
+ return shop.request
+}
+async function previews(list,start){
+ for(let i=start;i<Math.min(6,list.length);i+=2){
+ const label=$('priceHint'+i)
+ if(!label||nearby[i]!==list[i])return
+ try{
+ const [first]=await pricesFor(list[i])
+ label.textContent=first?first.name+' · '+money(first.price)+' · '+first.date.split('-').reverse().join('/'):'Sem preços registrados em reais'
+ }catch{label.textContent='Consulta indisponível · Toque para tentar'}
+ }
+}
 function nearbyView(){
  const list=nearby.filter(x=>x.km<=radius).slice(0,40)
- return {title:'Mercados próximos',back:plan.length?'compare':1,body:'<p>'+esc(loc)+'</p><p>Distância aproximada em linha reta · até 40 lojas</p><div class="choices">'+join([3,5,10,15],n=>choice('km',n,n+' km',radius===n))+'</div><small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Toque na loja para consultar registros do Open Prices.</small>'+(list.length?join(list,(x,i)=>btn('localShop:'+i,icon('store')+'<b>'+esc(x.name)+'<small>'+esc(x.address)+' · '+x.km.toFixed(1).replace('.',',')+' km</small></b>'+icon('chevron-right'),'row')):'<p>Sem lojas neste raio. Tente ampliar.</p>'),foot:plan.length?btn('compare','Voltar à simulação'):btn('skip','Planejar com preços simulados')}
+ queueMicrotask(()=>{previews(list,0);previews(list,1)})
+ return {title:'Mercados próximos',back:plan.length?'compare':1,body:'<p>'+esc(loc)+'</p><p>Distância aproximada em linha reta · até 40 lojas</p><div class="choices">'+join([3,5,10,15],n=>choice('km',n,n+' km',radius===n))+'</div><small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Open Prices · Registros históricos por produto. Toque para ver detalhes.</small>'+(list.length?join(list,(x,i)=>btn('localShop:'+i,nearbyLogo(x)+'<b>'+esc(x.name)+'<small>'+esc(x.address)+' · '+x.km.toFixed(1).replace('.',',')+' km</small><small class="green" id="priceHint'+i+'">'+(i<6?'Consultando preços…':'Toque para consultar')+'</small></b>'+icon('chevron-right'),'row')):'<p>Sem lojas neste raio. Tente ampliar.</p>'),foot:plan.length?btn('compare','Voltar à simulação'):btn('skip','Planejar com preços simulados')}
 }
 async function localShop(i){
  const shop=nearby[i]
  render('localInfo')
  const area=$('realPrices')
  try{
- const r=await fetch('/api/prices?type='+shop.type+'&id='+shop.id,{signal:AbortSignal.timeout(19000)})
- if(!r.ok)throw Error()
- const rows=await r.json()
+ const rows=await pricesFor(shop)
  area.innerHTML=rows.length?join(rows,x=>'<div class="line"><b>'+esc(x.name)+'<small>'+esc(x.date.split('-').reverse().join('/'))+'</small></b>'+money(x.price)+'</div>'):'Sem preços identificados em reais para esta unidade na consulta.'
  }catch{area.textContent='Não foi possível consultar os preços agora.'}
 }
+let catalogBack='near'
+const networks=['Prezunic','Savegnago','Super Nosso','Super Muffato']
+function searchBrazil(){
+ const q=$('productQ').value.trim()
+ if(!/^[\p{L}\d][\p{L}\d -]{1,39}$/u.test(q))return error('Digite o nome do produto com 2 a 40 caracteres.')
+ error('')
+ $('brResults').innerHTML=join(networks,(name,i)=>'<h3>'+name+'</h3><div id="br'+i+'">Consultando…</div>')
+ networks.forEach(async(name,i)=>{
+ const el=$('br'+i)
+ try{
+ const r=await fetch('/api/catalog?store='+i+'&q='+encodeURIComponent(q),{signal:AbortSignal.timeout(13000)})
+ if(!r.ok)throw Error()
+ const items=await r.json()
+ el.innerHTML=items.length?join(items,x=>'<a class="line" style="color:#00692c" target="_blank" rel="noopener noreferrer" href="'+esc(x.link)+'"><b>'+esc(x.name)+'</b>'+money(x.price)+'</a>'):'Nenhum preço disponível para este termo.'
+ }catch{el.textContent='Catálogo indisponível agora.'}
+ })
+}
 function winterView(p){
+ if(p==='catalog')return {title:'Preços online no Brasil',back:catalogBack,body:'<small>Preços dos sites das redes. Podem variar por CEP e embalagem. Não entram no total da semana.</small>'+field('Produto','productQ','value="arroz" maxlength="40"')+btn('brSearch','Pesquisar nas 4 redes')+'<div id="brResults"></div><h3>Outras fontes</h3><a class="row" target="_blank" rel="noopener" href="https://www.redeconomia.com.br/">Rede Economia · Ofertas ↗</a><a class="row" target="_blank" rel="noopener" href="https://menorpreco.notaparana.pr.gov.br/">Menor Preço · Paraná ↗</a><a class="row" target="_blank" rel="noopener" href="https://nfg.sefaz.rs.gov.br/site/MenorPreco.aspx">Nota Fiscal Gaúcha ↗</a>'}
  if(p==='near')return nearbyView()
  if(p==='localInfo'){
  const x=nearby[detail]
@@ -91,6 +130,8 @@ function winterView(p){
  }
 }
 function winterClick(a,n){
+ if(a==='catalog'){catalogBack=page;render('catalog');searchBrazil();return true}
+ if(a==='brSearch'){searchBrazil();return true}
  if(a==='install'){installPhone();return true}
  if(a==='km'){radius=n;render('near');return true}
  if(a==='localShop'){detail=n;localShop(n);return true}

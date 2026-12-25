@@ -111,6 +111,7 @@ function render(p){
  }
  const view=winterView(p)||extraView(p)||profileView(p)
  if(view)({title='',body='',foot='',back='profile'}=view)
+ if(['near','compare','localInfo'].includes(p))body=btn('catalog','Consultar redes brasileiras','alt')+body
  app.innerHTML='<header>'+btn(String(back),icon('arrow-left'),'back')+top+'</header><section>'+(title?'<h2>'+title+'</h2>':'')+body+'</section><footer><div id="error" role="alert"></div>'+foot+'</footer>'+nav
  app.querySelector('.back').ariaLabel='Voltar'
  lucide.createIcons()
