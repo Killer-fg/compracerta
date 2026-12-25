@@ -23,6 +23,16 @@ const meals=[
 ['Salada de lentilha e tomate',10,{0:.25,1:.12,7:.2},'Lave as folhas e corte o tomate. Junte a lentilha cozida, tempere e misture.'],
 ['Feijão com legumes salteados',15,{2:.1,3:.1,6:.2},'Rale a cenoura, pique os brócolis e refogue. Misture com o feijão já cozido e aqueça.'],
 ['Batata com lentilha e brócolis',25,{3:.12,4:.2,7:.16},'Cozinhe a batata em cubos e os brócolis no vapor. Misture com a lentilha aquecida.']]
+meals.push(
+['Frango com arroz e brócolis',30,{3:.13,5:.09,8:.16},'Cozinhe o arroz com água e uma pitada do sal da receita. Corte o frango em tiras e tempere com sal e metade do azeite. Grelhe até dourar e cozinhar por dentro. Cozinhe os brócolis no vapor e misture com o azeite restante. Sirva tudo quente.'],
+['Peixe com arroz e tomate',30,{1:.12,5:.09,10:.17},'Cozinhe o arroz em água com uma pitada de sal. Tempere o peixe com o restante do sal e metade do azeite. Grelhe dos dois lados até o centro ficar cozido. Pique o tomate, misture com o azeite restante e sirva com arroz e peixe.'],
+['Omelete de batata e brócolis',25,{3:.1,4:.15,9:2},'Cozinhe a batata em cubos até ficar macia e escorra. Aqueça os brócolis no vapor. Bata os ovos com o sal da receita. Aqueça o azeite em frigideira e junte os legumes e os ovos. Tampe e cozinhe até firmar completamente.'],
+['Arroz com lentilha e cenoura',25,{2:.1,5:.09,7:.17},'Lave e cozinhe o arroz com água e uma pitada de sal. Refogue a cenoura ralada no azeite. Aqueça a lentilha já cozida. Misture arroz, cenoura e lentilha. Acerte o sal medido antes de servir.'],
+['Salada morna de batata e feijão',25,{0:.2,1:.1,4:.18,6:.16},'Cozinhe a batata em cubos e escorra. Aqueça o feijão já cozido. Lave alface e tomate e pique o tomate. Junte batata e feijão, tempere com azeite e sal medidos. Sirva com as folhas.'],
+['Frango com tomate e batata',30,{1:.12,4:.2,8:.16},'Tempere o frango com sal e parte do azeite. Grelhe até dourar e cozinhar por completo. Cozinhe as batatas em cubos. Refogue o tomate no azeite restante. Junte tudo e sirva quente.'],
+['Bowl de arroz com ovo e legumes',20,{1:.1,2:.09,5:.09,9:2},'Cozinhe o arroz em água com pouco sal. Refogue cenoura ralada e tomate no azeite. Cozinhe os ovos até a gema e a clara ficarem firmes. Monte uma tigela com arroz, legumes e ovos.'],
+['Lentilha com brócolis e tomate',15,{1:.1,3:.12,7:.18},'Cozinhe os brócolis no vapor. Aqueça a lentilha já cozida. Pique o tomate e refogue rapidamente no azeite. Misture tudo e tempere com o sal da receita.']
+)
 meals.forEach(m=>Object.assign(m[2],{11:5,12:1}))
 function totals(ids,s,full=false){
  const q={}

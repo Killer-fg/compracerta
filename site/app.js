@@ -86,7 +86,7 @@ function render(p){
  back='plan';const id=plan[detail],[name,time]=meals[id],one=totals([id],s,true)
  title=days[s.days[detail]]
  const steps=meals[id][3].split(/(?<=\.) /)
- body='<div class="dish">'+plate(id)+'<div><h2>'+name+'</h2><small>'+time+' min · '+s.people+(s.people===1?' porção':' porções')+'</small></div></div><h3>Modo de preparo</h3><ol>'+join(steps,t=>'<li>'+t+'</li>')+'</ol><small>Use o azeite e o sal da lista para temperar.</small><h3>Ingredientes deste prato</h3>'+join(Object.entries(one.q),([k,v])=>ingredient(k,v))
+ body='<div class="dish">'+plate(id)+'<div><h2>'+name+'</h2><small>'+time+' min · '+s.people+(s.people===1?' porção':' porções')+'</small></div></div><h3>Modo de preparo</h3><ol>'+join(steps,t=>'<li>'+t+'</li>')+'</ol><small>Azeite e sal já estão nas quantidades da lista.</small><h3>Ingredientes deste prato</h3>'+join(Object.entries(one.q),([k,v])=>ingredient(k,v))
  foot=btn('list','Ver lista da semana')
  }
  if(p==='list'){
