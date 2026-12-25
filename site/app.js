@@ -150,7 +150,8 @@ app.onclick=e=>{
  if(a==='remove'){if(!confirm('Excluir este perfil e seu plano deste aparelho?'))return;delete profiles[user];localStorage.ccProfiles=JSON.stringify(profiles);a='home'}
  if(a==='home'||a==='guest'){nearby=[];user='';reset();return render(a==='home'?'home':1)}
  if(a==='gps'){
- if(!navigator.geolocation)return error('Localização indisponível. Digite sua região.')
+ if(!window.isSecureContext)return error('Localização exige HTTPS. Abra o endereço publicado na Vercel.')
+ if(!navigator.geolocation)return error('Este navegador não oferece localização. Digite sua cidade.')
  button.disabled=true;button.textContent='Localizando…'
  return navigator.geolocation.getCurrentPosition(({coords})=>{
  if(!button.isConnected)return
@@ -158,7 +159,7 @@ app.onclick=e=>{
  },err=>{
  if(!button.isConnected)return
  button.disabled=false;button.textContent='Tentar localização novamente'
- error(err.code===1?'Permita a localização nas configurações do site e do celular ou digite sua cidade.':err.code===3?'Tempo esgotado. Tente novamente ou digite sua cidade.':'Ative a localização do celular ou digite sua cidade.')
+ error('GPS '+err.code+' · '+(err.code===1?'Permissão bloqueada. Libere Localização nas permissões deste site e do dispositivo.':err.code===3?'Tempo esgotado. Tente novamente ou digite sua cidade.':'Posição indisponível. Ative o serviço de localização do dispositivo.'))
  },{timeout:20000,maximumAge:300000,enableHighAccuracy:false})
  }
  if(a==='address'&&location.protocol!=='file:'){

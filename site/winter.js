@@ -70,7 +70,7 @@ async function findMarkets(coords,button){
  const rad=Math.PI/180
  nearby=rows.map(x=>({...x,km:12742*Math.asin(Math.sqrt(Math.sin((x.lat-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(x.lat*rad)*Math.sin((x.lon-lon)*rad/2)**2))})).sort((a,b)=>a.km-b.km)
  render('near')
- }catch{if(button.isConnected){render(1);error('Busca indisponível. Tente no site publicado ou use a demonstração.')}}
+ }catch(e){if(button.isConnected){button.disabled=false;button.textContent='Tentar busca novamente';error('GPS obtido. A consulta aos mercados falhou. Digite sua cidade para tentar outra busca. Abreviatura '+(e.name==='TimeoutError'?'tempo':'rede')+'.')}}
 }
 function nearbyLogo(x){
  const name=x.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
