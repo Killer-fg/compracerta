@@ -1,4 +1,4 @@
-let installEvent,nearby=[],radius=10
+let installEvent,nearby=[],radius=10,lastPosition=null
 const googleId=''
 function googleSignIn(){
  if(!googleId){
@@ -63,6 +63,7 @@ async function installPhone(){
 async function findMarkets(coords,button){
  try{
  const lat=+coords.latitude.toFixed(3),lon=+coords.longitude.toFixed(3)
+ lastPosition={lat,lon}
  const r=await fetch('/api/near',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({lat,lon}),signal:AbortSignal.timeout(23000)})
  if(!r.ok)throw Error()
  const rows=await r.json()
@@ -70,7 +71,7 @@ async function findMarkets(coords,button){
  const rad=Math.PI/180
  nearby=rows.map(x=>({...x,km:12742*Math.asin(Math.sqrt(Math.sin((x.lat-lat)*rad/2)**2+Math.cos(lat*rad)*Math.cos(x.lat*rad)*Math.sin((x.lon-lon)*rad/2)**2))})).sort((a,b)=>a.km-b.km)
  render('near')
- }catch(e){if(button.isConnected){button.disabled=false;button.textContent='Tentar busca novamente';error('GPS obtido. A consulta aos mercados falhou. Digite sua cidade para tentar outra busca. Abreviatura '+(e.name==='TimeoutError'?'tempo':'rede')+'.')}}
+ }catch(e){if(button.isConnected){button.disabled=false;button.textContent='Tentar busca novamente';render('near')}}
 }
 function nearbyLogo(x){
  const name=x.name.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
@@ -97,7 +98,7 @@ async function previews(list,start){
 function nearbyView(){
  const list=nearby.filter(x=>x.km<=radius).slice(0,40)
  queueMicrotask(()=>{previews(list,0);previews(list,1)})
- return {title:'Mercados próximos',back:plan.length?'compare':1,body:'<p>'+esc(loc)+'</p><p>Distância aproximada em linha reta · até 40 lojas</p><div class="choices">'+join([3,5,10,15],n=>choice('km',n,n+' km',radius===n))+'</div><small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Open Prices · Registros históricos por produto. Toque para ver detalhes.</small>'+(list.length?join(list,(x,i)=>btn('localShop:'+i,nearbyLogo(x)+'<b>'+esc(x.name)+'<small>'+esc(x.address)+' · '+x.km.toFixed(1).replace('.',',')+' km</small><small class="green" id="priceHint'+i+'">'+(i<6?'Consultando preços…':'Toque para consultar')+'</small></b>'+icon('chevron-right'),'row')):'<p>Sem lojas neste raio. Tente ampliar.</p>'),foot:plan.length?btn('compare','Voltar à simulação'):btn('skip','Planejar com preços simulados')}
+ return {title:'Mercados próximos',back:plan.length?'compare':1,body:'<p>'+esc(loc)+'</p><p>Distância aproximada em linha reta · até 40 lojas</p><div class="choices">'+join([3,5,10,15],n=>choice('km',n,n+' km',radius===n))+'</div><small>© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> · Open Prices · Registros históricos por produto. Toque para ver detalhes.</small>'+(list.length?join(list,(x,i)=>btn('localShop:'+i,nearbyLogo(x)+'<b>'+esc(x.name)+'<small>'+esc(x.address)+' · '+x.km.toFixed(1).replace('.',',')+' km</small><small class="green" id="priceHint'+i+'">'+(i<6?'Consultando preços…':'Toque para consultar')+'</small></b>'+icon('chevron-right'),'row')):'<p>Serviço de mercados indisponível agora. Sua posição foi obtida.</p>'+(lastPosition?'<a class="row" target="_blank" rel="noopener" href="https://www.openstreetmap.org/#map=15/'+lastPosition.lat+'/'+lastPosition.lon+'">Ver mercados no mapa ↗</a>':'')),foot:plan.length?btn('compare','Voltar à simulação'):btn('skip','Planejar com preços simulados')}
 }
 async function localShop(i){
  const shop=nearby[i]
