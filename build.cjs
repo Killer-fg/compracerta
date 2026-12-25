@@ -7,3 +7,8 @@ if(url){
  js=js.replace("const checkoutCakto=''","const checkoutCakto="+JSON.stringify(url)).replace('Ver prévia do checkout','Abrir checkout').replace('O beta segue disponível mesmo após as três buscas. Nenhuma cobrança será feita.','O beta é gratuito. Uma compra no checkout externo gera cobrança real.').replace('Seu teste é grátis','Assinatura opcional')
 }
 fs.writeFileSync('dist/plus.js',js)
+const clientId=process.env.GOOGLE_CLIENT_ID?.trim()
+if(clientId){
+ if(!/^[\w-]+\.apps\.googleusercontent\.com$/.test(clientId))throw Error('Confira GOOGLE_CLIENT_ID')
+ fs.writeFileSync('dist/winter.js',fs.readFileSync('site/winter.js','utf8').replace("const googleId=''","const googleId="+JSON.stringify(clientId)))
+}

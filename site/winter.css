@@ -13,3 +13,13 @@
 [data-page=near] a,[data-page=localInfo] a{color:#00662d}
 [data-page=localInfo] .line b{overflow-wrap:anywhere}
 
+.pf-brand img,.mast img,.brand img{mix-blend-mode:multiply}
+main[data-page=start]{padding-inline:24px}
+@media(max-width:355px){main[data-page=start]{padding-inline:16px}}
+main nav{flex-shrink:0;height:60px;margin-inline:-10px}
+nav.sliding button.green:after{animation:glide .29s ease-out}
+@keyframes glide{from{transform:translateX(var(--travel))}}
+.phoneHint{position:absolute;top:10px;left:5%;width:90%;background:#005f2b;color:white;border-radius:28px;box-shadow:var(--shadow);animation:rise .3s ease-out}
+.splash{position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;z-index:99;color:#00662d;font-size:20px;animation:fadeSplash .25s .7s forwards}
+.splash progress{width:130px;accent-color:#008734}
+@keyframes fadeSplash{to{opacity:0}}

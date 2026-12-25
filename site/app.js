@@ -26,12 +26,13 @@ function save(){
 }
 const error=t=>{if($('error'))$('error').textContent=t}
 function render(p){
+ const prev=page
  page=p;app.dataset.page=p
  app.className=p==='home'?'welcome':p==='support'?'dark':''
  if(p==='home'){
  app.innerHTML=`<div class="brand"><img src="p0-512.png" alt=""><h1>Compra<span>Certa</span></h1><p>Planeje suas refeições,<br>economize de verdade!</p></div><div class="entry">
  <svg class="waves" viewBox="0 0 390 110" preserveAspectRatio="none" aria-hidden="true"><path fill="#ffda30" d="M0 94 C87 -4 166 120 390 5 V110H0Z"/><path fill="#008934" d="M0 104 C110 2 178 145 390 0 V110H0Z"/></svg>
- ${btn('login','Entrar')+btn('create','Criar conta','alt')+btn('guest','Continuar sem conta','alt')}${btn('install',icon('download')+' Adicionar ao celular','install')}</div>`
+ ${btn('login','Entrar')+btn('create','Criar conta','alt')+btn('guest','Continuar sem conta','alt')}${btn('install',icon('download')+' Adicionar ao telefone','install')}</div>`
  return
  }
  let back='home',title='',body='',foot='',nav='',top=''
@@ -42,16 +43,16 @@ function render(p){
  if(p==='login'||p==='create'){
  title=p==='login'?'Entrar':'Criar conta'
  body='<p>Perfil local do beta. Sem senha ou sincronização. Quem usa este navegador pode abrir seus planos.</p>'
- if(p==='create')body+='<div class="note">Plano gratuito · 3 buscas disponíveis</div>'+field('Apelido','name','maxlength="25" autocomplete="off"')+'<p><small>Suas preferências e restrições ficam salvas neste aparelho. Para usar sem salvar, continue sem conta.</small></p>'+btn('register','Criar perfil local')
- else body+=join(Object.keys(profiles),(n,i)=>btn('open:'+i,icon('user')+esc(n),'row'))+btn('create','Criar perfil local','alt')
+ if(p==='create')body+='<div class="note">Plano gratuito · 3 buscas disponíveis</div>'+field('Apelido','name','maxlength="25" autocomplete="off"')+field('E-mail','signupEmail','type="email" maxlength="254" autocomplete="email" placeholder="voce@exemplo.com"')+'<p><small>Suas preferências e restrições ficam salvas neste aparelho. Para usar sem salvar, continue sem conta.</small></p>'+btn('register','Criar perfil local')
+ else body+=join(Object.keys(profiles),(n,i)=>profiles[n]?.meta?.googleSub?'':btn('open:'+i,icon('user')+esc(n),'row'))+btn('create','Criar perfil local','alt')
  foot=btn('guest','Continuar sem conta','alt')
  }
  if(p===1){
- body='<div class="place"><img class="pin" src="p1-320.png" alt=""><h2>Permita sua<br>localização</h2><p>Encontre supermercados próximos.</p>'+btn('gps',icon('navigation')+'Permitir localização')+'<div class="divider">ou</div>'+btn('manual',icon('map-pin')+'Digitar endereço','alt')+'<p><small>Ao permitir, você envia a posição aproximada à Vercel e ao OpenStreetMap (Overpass). Endereço digitado apenas simula a região.</small></p></div>'
+ body='<div class="place"><img class="pin" src="p1-320.png" alt=""><h2>Permita sua<br>localização</h2><p>Encontre supermercados próximos.</p>'+btn('gps',icon('navigation')+'Permitir localização')+'<div class="divider">ou</div>'+btn('manual',icon('map-pin')+'Digitar endereço','alt')+'<p><small>Ao permitir, você envia a posição aproximada à Vercel e ao OpenStreetMap (Overpass). Ou busque pela cidade.</small></p></div>'
  title='';if(plan.length){back='compare';body=body.split('<div class="divider">')[0]+'<small>Posição aproximada enviada à Vercel e ao OpenStreetMap.</small></div>';foot=btn('compare','Voltar à comparação')}else foot=btn('skip','Usar região de demonstração','alt')
  }
  if(p==='manual'){
- title='Onde você compra?';back=1;body=field('Bairro e cidade ou CEP','address','placeholder="Digite sua região" maxlength="80"')+'<p>Vamos usar essa região como referência para simular as lojas próximas.</p>';foot=btn('address','Ver mercados')
+ title='Onde você compra?';back=1;body=field('Bairro e cidade ou CEP','address','placeholder="Digite sua região" maxlength="80"')+'<p>Digite bairro, cidade e estado, sem número. Consulta via Photon e OpenStreetMap no site publicado.</p>';foot=btn('address','Ver mercados')
  }
  if(p===2){
  body='<p>'+esc(loc)+'</p>'+demo+'<label class="label">Raio de busca <select id="radius">'+join([3,5,10,15],r=>'<option value="'+r+'" '+(r===s.radius?'selected':'')+'>'+r+' km</option>')+'</select></label>'+join(shops,([name,area],i)=>dist[i]<=s.radius?'<label class="row">'+brand(i)+'<b>'+name+'<small>'+area+' · '+dist[i].toLocaleString('pt-BR')+' km</small></b><input type="checkbox" data-store="'+i+'" '+(s.stores.includes(i)?'checked':'')+'></label>':'')
@@ -70,7 +71,7 @@ function render(p){
  const {q,rank,best,high}=totals(plan,s)
  const summary='<div class="total '+(best.sum>s.budget*100?'warn':'')+'">Semana · '+shops[best.i][0]+' · '+shops[best.i][1]+'<strong>'+money(best.sum)+'</strong>'+(best.sum>s.budget*100?'Acima do orçamento em ':'Sobra no orçamento de ')+money(Math.abs(Math.round(s.budget*100)-best.sum))+'</div>'
  const tabs=['start','plan','list','compare','profile']
- nav='<nav>'+join(['Início','Plano','Lista','Mercados','Perfil'].slice(0,p==='start'?4:5),(t,i)=>btn(tabs[i],icon(keys[i])+t,tabs[i]===p?'green':''))+'</nav>'
+ nav='<nav>'+join(['Início','Plano','Lista','Mercados','Perfil'],(t,i)=>btn(tabs[i],icon(keys[i])+t,tabs[i]===p?'green':''))+'</nav>'
  back='start'
  if(p==='start'){
  title='';back='home'
@@ -113,6 +114,8 @@ function render(p){
  app.innerHTML='<header>'+btn(String(back),icon('arrow-left'),'back')+top+'</header><section>'+(title?'<h2>'+title+'</h2>':'')+body+'</section><footer><div id="error" role="alert"></div>'+foot+'</footer>'+nav
  app.querySelector('.back').ariaLabel='Voltar'
  lucide.createIcons()
+ motion(prev,p)
+ if(p==='login'||p==='create')googleSignIn()
 }
 const dist=[1.2,2.3,3.6,4.9,7.8],flags=['Lactose','Glúten','Amendoim','Doença celíaca','Sem porco']
 function toggle(a,i){a.includes(i)?a.splice(a.indexOf(i),1):a.push(i);a.sort((a,b)=>a-b)}
@@ -136,9 +139,11 @@ app.onclick=e=>{
  if(a==='register'){
  const name=$('name').value.trim()
  if(!name||name in profiles)return error('Escolha um apelido novo.')
- reset();user=name;save();return render(1)
+ if(!$('signupEmail').reportValidity())return
+ reset();user=name;meta.email=$('signupEmail').value.trim();save();return render(1)
  }
  if(a==='open'){
+ if(profiles[Object.keys(profiles)[n]]?.meta?.googleSub)return error('Use Continuar com Google.')
  user=Object.keys(profiles)[n];({s,plan,checks,count,meta=fresh()}=structuredClone(profiles[user]));loc='Região de demonstração';s.pantry??=[];if(plan.length&&!meta.active)archivePlan();loc=meta.addresses[meta.selected]||loc;render(plan.length?'start':1);if(plan.length)remind();return
  }
  if(a==='remove'){if(!confirm('Excluir este perfil e seu plano deste aparelho?'))return;delete profiles[user];localStorage.ccProfiles=JSON.stringify(profiles);a='home'}
@@ -148,8 +153,26 @@ app.onclick=e=>{
  button.disabled=true;button.textContent='Localizando…'
  return navigator.geolocation.getCurrentPosition(({coords})=>{
  if(!button.isConnected)return
- findMarkets(coords,button)
- },()=>{if(button.isConnected){render(1);error('Localização indisponível. Digite sua região ou use a demonstração.')}},{timeout:8000})
+ loc='Sua localização';findMarkets(coords,button)
+ },err=>{
+ if(!button.isConnected)return
+ button.disabled=false;button.textContent='Tentar localização novamente'
+ error(err.code===1?'Permita a localização nas configurações do site e do celular ou digite sua cidade.':err.code===3?'Tempo esgotado. Tente novamente ou digite sua cidade.':'Ative a localização do celular ou digite sua cidade.')
+ },{timeout:20000,maximumAge:300000,enableHighAccuracy:false})
+ }
+ if(a==='address'&&location.protocol!=='file:'){
+ const q=$('address').value.trim()
+ if(q.length<3)return error('Digite uma cidade e estado.')
+ button.disabled=true;button.textContent='Buscando região…'
+ fetch('https://photon.komoot.io/api/?limit=5&q='+encodeURIComponent(q+', Brasil'),{signal:AbortSignal.timeout(12000),referrerPolicy:'no-referrer'}).then(r=>r.json()).then(data=>{
+ const place=data.features.find(x=>x.properties.countrycode==='BR')
+ if(!place)throw Error()
+ if(!button.isConnected)return
+ const [longitude,latitude]=place.geometry.coordinates
+ loc=[place.properties.name,place.properties.city,place.properties.state].filter(Boolean).join(' · ')
+ findMarkets({latitude,longitude},button)
+ }).catch(()=>{if(button.isConnected){button.disabled=false;button.textContent='Tentar novamente';error('Região não encontrada. Tente cidade e estado.')}})
+ return
  }
  if(a==='skip'||a==='address'){
  loc=a==='skip'?'Região de demonstração':$('address').value.trim()
@@ -189,6 +212,6 @@ app.onclick=e=>{
  if(a==='recipe')remember(plan[n]);if(a==='store'||a==='recipe')detail=n
  render(Number(a)||a)
 }
-reset();render('home')
+reset();render('home');mobileHint()
 if(location.protocol!=='file:'&&'serviceWorker'in navigator)navigator.serviceWorker.register('./sw.js').catch(()=>{})
 
