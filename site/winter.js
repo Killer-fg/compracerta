@@ -1,7 +1,11 @@
 let installEvent,nearby=[],radius=10
 const googleId=''
 function googleSignIn(){
- if(!googleId)return
+ if(!googleId){
+ const section=app.querySelector('section')
+ if(section)section.insertAdjacentHTML('afterbegin','<div class="note">Continuar com Google será ativado após configurar o ID público e publicar um novo deploy.</div>')
+ return
+ }
  const box=document.createElement('div')
  app.querySelector('section').prepend(box)
  function mount(){
